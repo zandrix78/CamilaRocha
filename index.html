@@ -99,10 +99,15 @@
             50% { transform: translateY(-15px); }
             100% { transform: translateY(0px); }
         }
+
+        .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2310b981' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800 overflow-x-hidden">
 
+    <div id="main-content">
     <!-- HERO SECTION: Nutrição Sem Terrorismo -->
     <header class="relative min-h-screen flex items-center justify-center bg-white overflow-hidden py-20">
         <div class="absolute inset-0 z-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1490818387583-1baba5e638af?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center"></div>
@@ -117,9 +122,14 @@
             <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
                 Redescubra o prazer de comer e conquiste seus objetivos sem dietas restritivas. Um acompanhamento humano, científico e eficaz.
             </p>
-            <a href="#agendar" class="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-8 rounded-full shadow-lg transform transition hover:scale-105 hover:shadow-xl inline-flex items-center gap-2" data-aos="fade-up" data-aos-delay="400">
-                Quero Agendar Meu Diagnóstico Rápido <i class="fas fa-arrow-right"></i>
-            </a>
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center" data-aos="fade-up" data-aos-delay="400">
+                <a href="#agendar" class="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-8 rounded-full shadow-lg transform transition hover:scale-105 hover:shadow-xl inline-flex items-center gap-2">
+                    Quero Agendar Meu Diagnóstico Rápido <i class="fas fa-arrow-right"></i>
+                </a>
+                <button onclick="showRecipesPage()" class="bg-white text-green-600 border-2 border-green-600 font-bold py-4 px-8 rounded-full shadow-lg transform transition hover:scale-105 hover:bg-green-50 inline-flex items-center gap-2">
+                    20 Receitas Grátis <i class="fas fa-utensils"></i>
+                </button>
+            </div>
         </div>
 
         <!-- Floating Elements Animation -->
@@ -181,7 +191,7 @@
                 <div class="w-full md:w-1/2" data-aos="fade-left">
                     <h2 class="text-4xl font-bold mb-6 text-gray-800">E-book Exclusivo de Receitas</h2>
                     <p class="text-lg text-gray-600 mb-8">
-                        Descubra 50 receitas deliciosas e práticas criadas pela <strong>Nutri Camila Rocha</strong> para emagrecer sem abrir mão do sabor. 
+                        Descubra 1200 receitas deliciosas e práticas criadas pela <strong>Nutri Camila Rocha</strong> para emagrecer sem abrir mão do sabor. 
                         Doces fit, jantares rápidos e lanches proteicos.
                     </p>
                     <a href="https://pay.sunize.com.br/UVuWwsgA" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-full shadow-lg transform transition hover:scale-105 inline-flex items-center gap-2">
@@ -402,15 +412,185 @@
             <p class="text-gray-600 max-w-2xl mx-auto mb-8" data-aos="fade-up" data-aos-delay="100">
                 Com mais de 10 anos de experiência, Camila já transformou a vida de milhares de pacientes através da nutrição comportamental, sem dietas malucas.
             </p>
-            <a href="sobre.html" class="inline-block bg-transparent text-green-600 font-bold py-3 px-8 rounded-full border-2 border-green-600 hover:bg-green-600 hover:text-white transition-all transform hover:scale-110 shadow-lg" data-aos="flip-up" data-aos-delay="200">
+            <button onclick="showProfessionalPage()" class="inline-block bg-transparent text-green-600 font-bold py-3 px-8 rounded-full border-2 border-green-600 hover:bg-green-600 hover:text-white transition-all transform hover:scale-110 shadow-lg" data-aos="flip-up" data-aos-delay="200">
                 Saber Tudo Sobre a Camila <i class="fas fa-arrow-right ml-2"></i>
-            </a>
+            </button>
+        </div>
+    </section>
+
+    <!-- Formação e Valores -->
+    <section class="py-12 md:py-20 bg-pattern">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto bg-white p-6 md:p-10 rounded-3xl shadow-xl" data-aos="fade-up">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 md:mb-10">Minha Formação & Filosofia</h2>
+                
+                <div class="space-y-6 md:space-y-8">
+                    <div class="flex flex-col md:flex-row gap-4 items-center md:items-start text-center md:text-left">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 text-green-600 text-xl">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold">Graduação e Especialização</h3>
+                            <p class="text-sm md:text-base text-gray-600">Formada em Nutrição pela USP, com Pós-graduação em Nutrição Clínica e Comportamental.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row gap-4 items-center md:items-start text-center md:text-left">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 text-green-600 text-xl">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold">Abordagem Humanizada</h3>
+                            <p class="text-sm md:text-base text-gray-600">Trato a causa raiz do ganho de peso, que muitas vezes é emocional, e não apenas o sintoma.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
     <footer class="bg-gray-900 text-white py-10 text-center">
         <p>&copy; 2023 Nutrição Sem Terrorismo. Todos os direitos reservados.</p>
     </footer>
+    </div> <!-- Fim do Main Content -->
+
+    <!-- PÁGINA PROFISSIONAL (ESCONDIDA) -->
+    <div id="professional-page" class="hidden fixed inset-0 z-[100] bg-white overflow-y-auto animate-fade-in">
+        <!-- Navbar Simples -->
+        <nav class="bg-white shadow-sm py-4 sticky top-0 z-50">
+            <div class="container mx-auto px-6 flex justify-between items-center">
+                <span class="text-xl md:text-2xl font-bold text-green-600">Perfil Profissional</span>
+                <button onclick="showMainPage()" class="text-sm md:text-base text-gray-600 hover:text-green-600 transition flex items-center bg-gray-100 px-4 py-2 rounded-full">
+                    <i class="fas fa-arrow-left mr-2"></i> Voltar ao Site
+                </button>
+            </div>
+        </nav>
+
+        <!-- Conteúdo da Página Profissional -->
+        <header class="relative py-12 md:py-20 bg-white overflow-hidden">
+            <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                <div class="w-full md:w-1/2">
+                    <div class="relative max-w-sm mx-auto md:max-w-none">
+                        <div class="absolute -top-4 -left-4 w-24 h-24 bg-green-200 rounded-full opacity-50 animate-pulse"></div>
+                        <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-yellow-200 rounded-full opacity-50 animate-pulse" style="animation-delay: 1s;"></div>
+                        <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Frutas Frescas" class="relative rounded-3xl shadow-2xl z-10 w-full object-cover h-[400px] md:h-[500px]">
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 text-center md:text-left">
+                    <span class="text-green-600 font-bold tracking-wider text-sm block mb-2">MINHA HISTÓRIA</span>
+                    <h1 class="text-3xl md:text-5xl font-bold mb-6">Olá, eu sou a <br><span class="text-green-600">Camila Rocha</span></h1>
+                    <p class="text-base md:text-lg text-gray-600 mb-6 leading-relaxed">
+                        Apaixonada por comida de verdade e por ver pessoas felizes com seus corpos. Minha jornada na nutrição começou quando percebi que as dietas tradicionais falhavam em considerar o principal: <strong>o ser humano por trás do prato.</strong>
+                    </p>
+                    <div class="grid grid-cols-3 gap-2 md:gap-4 text-center mt-8">
+                        <div class="p-3 md:p-4 bg-green-50 rounded-lg">
+                            <span class="block text-2xl md:text-3xl font-bold text-green-600">10+</span>
+                            <span class="text-[10px] md:text-xs text-gray-600 uppercase font-bold">Anos Exp.</span>
+                        </div>
+                        <div class="p-3 md:p-4 bg-green-50 rounded-lg">
+                            <span class="block text-2xl md:text-3xl font-bold text-green-600">5k+</span>
+                            <span class="text-[10px] md:text-xs text-gray-600 uppercase font-bold">Pacientes</span>
+                        </div>
+                        <div class="p-3 md:p-4 bg-green-50 rounded-lg">
+                            <span class="block text-2xl md:text-3xl font-bold text-green-600">50+</span>
+                            <span class="text-[10px] md:text-xs text-gray-600 uppercase font-bold">Palestras</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="py-12 md:py-20 bg-pattern">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto bg-white p-6 md:p-10 rounded-3xl shadow-xl">
+                    <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 md:mb-10">Minha Formação & Filosofia</h2>
+                    <div class="space-y-6 md:space-y-8">
+                        <div class="flex flex-col md:flex-row gap-4 items-center md:items-start text-center md:text-left">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 text-green-600 text-xl"><i class="fas fa-graduation-cap"></i></div>
+                            <div>
+                                <h3 class="text-lg md:text-xl font-bold">Graduação e Especialização</h3>
+                                <p class="text-sm md:text-base text-gray-600">Formada em Nutrição pela USP, com Pós-graduação em Nutrição Clínica e Comportamental.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-4 items-center md:items-start text-center md:text-left">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 text-green-600 text-xl"><i class="fas fa-heart"></i></div>
+                            <div>
+                                <h3 class="text-lg md:text-xl font-bold">Abordagem Humanizada</h3>
+                                <p class="text-sm md:text-base text-gray-600">Trato a causa raiz do ganho de peso, que muitas vezes é emocional, e não apenas o sintoma.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-10 md:mt-12 text-center">
+                        <button onclick="showMainPage(); document.getElementById('agendar').scrollIntoView();" class="w-full md:w-auto inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-full shadow-lg transform transition hover:scale-105">
+                            Quero Agendar Minha Consulta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer class="bg-gray-900 text-white py-8 text-center text-sm">
+            <p>&copy; 2023 Nutricionista Camila Rocha.</p>
+        </footer>
+    </div>
+
+    <!-- PÁGINA DE RECEITAS (NOVA - ESCONDIDA) -->
+    <div id="recipes-page" class="hidden fixed inset-0 z-[100] bg-gray-50 overflow-y-auto animate-fade-in">
+        <!-- Navbar Receitas -->
+        <nav class="bg-white shadow-sm py-4 sticky top-0 z-50">
+            <div class="container mx-auto px-6 flex justify-between items-center">
+                <span class="text-xl md:text-2xl font-bold text-green-600"><i class="fas fa-utensils mr-2"></i>Receitas da Nutri</span>
+                <button onclick="showMainPage()" class="text-sm md:text-base text-gray-600 hover:text-green-600 transition flex items-center bg-gray-100 px-4 py-2 rounded-full">
+                    <i class="fas fa-arrow-left mr-2"></i> Voltar ao Site
+                </button>
+            </div>
+        </nav>
+
+        <header class="bg-green-600 text-white py-16 text-center">
+            <div class="container mx-auto px-6">
+                <h1 class="text-4xl font-bold mb-4">20 Receitas Fit & Grátis</h1>
+                <p class="text-green-100 max-w-2xl mx-auto">Uma seleção especial para você começar a comer bem hoje mesmo, sem gastar nada.</p>
+            </div>
+        </header>
+
+        <section class="container mx-auto px-6 py-12">
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Exemplo de Card de Receita 1 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Salada" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-green-600 bg-green-100 px-2 py-1 rounded-full">Almoço</span>
+                        <h3 class="text-xl font-bold mt-2 mb-2">Bowl de Salada Proteica</h3>
+                        <p class="text-gray-600 text-sm mb-4">Uma opção leve e completa com frango grelhado, quinoa e mix de folhas.</p>
+                        <button class="text-green-600 font-bold text-sm hover:underline">Ver Receita Completa</button>
+                    </div>
+                </div>
+                <!-- Exemplo de Card de Receita 2 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bolo Fit" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-pink-600 bg-pink-100 px-2 py-1 rounded-full">Doce Fit</span>
+                        <h3 class="text-xl font-bold mt-2 mb-2">Bolo de Caneca Low Carb</h3>
+                        <p class="text-gray-600 text-sm mb-4">Pronto em 2 minutos! Feito com cacau 70% e farinha de amêndoas.</p>
+                        <button class="text-green-600 font-bold text-sm hover:underline">Ver Receita Completa</button>
+                    </div>
+                </div>
+                <!-- Exemplo de Card de Receita 3 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition">
+                    <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Suco Verde" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-yellow-600 bg-yellow-100 px-2 py-1 rounded-full">Detox</span>
+                        <h3 class="text-xl font-bold mt-2 mb-2">Suco Verde Energético</h3>
+                        <p class="text-gray-600 text-sm mb-4">Para começar o dia com disposição total. Couve, limão e gengibre.</p>
+                        <button class="text-green-600 font-bold text-sm hover:underline">Ver Receita Completa</button>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <p class="text-gray-500 mb-4">... e acesso a 1200 receitas no E-book completo!</p>
+                <button onclick="showMainPage(); document.getElementById('agendar').scrollIntoView();" class="bg-green-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transition">Quero o Plano Completo</button>
+            </div>
+        </section>
+    </div>
 
     <!-- Script para inicializar animações -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -464,7 +644,7 @@
             if (input.includes('pão') || input.includes('carboidrato')) return "Pão não engorda se estiver no contexto certo! 🍞 Prefira comer com ovos ou queijo para dar saciedade. O terrorismo alimentar proíbe, a Nutri Camila ensina a comer.";
             if (input.includes('jantar') || input.includes('noite')) return "Não pule o jantar! Ficar com fome à noite desacelera o metabolismo e gera compulsão no dia seguinte. Coma comida de verdade.";
             if (input.includes('valor') || input.includes('preço') || input.includes('quanto custa')) return "O valor é um investimento na sua vida! Para saber os pacotes atuais, clique no botão 'Agendar Consulta Agora' ao lado.";
-            if (input.includes('ebook') || input.includes('livro') || input.includes('receita')) return "Nosso E-book tem 50 receitas incríveis! Você pode comprar clicando no botão lá em cima ou <a href='https://pay.sunize.com.br/UVuWwsgA' class='underline text-green-400'>clicando aqui</a>.";
+            if (input.includes('ebook') || input.includes('livro') || input.includes('receita')) return "Nosso E-book tem 1200 receitas incríveis! Você pode comprar clicando no botão lá em cima ou <a href='https://pay.sunize.com.br/UVuWwsgA' class='underline text-green-400'>clicando aqui</a>.";
             return "Ótima pergunta! 🥗 A base do emagrecimento é a constância, não a perfeição. Que tal agendarmos uma consulta para eu entender melhor sua rotina?";
         }
 
@@ -488,6 +668,26 @@
             
             chatSection.classList.remove('hidden');
             gridContainer.classList.add('md:grid-cols-2');
+        }
+
+        // Funções de Navegação (SPA)
+        function showProfessionalPage() {
+            document.getElementById('main-content').classList.add('hidden');
+            document.getElementById('professional-page').classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function showRecipesPage() {
+            document.getElementById('main-content').classList.add('hidden');
+            document.getElementById('recipes-page').classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function showMainPage() {
+            document.getElementById('professional-page').classList.add('hidden');
+            document.getElementById('recipes-page').classList.add('hidden');
+            document.getElementById('main-content').classList.remove('hidden');
+            window.scrollTo(0,0);
         }
     </script>
 </body>
