@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutricionista Camila Rocha | Transforme sua Vida</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- AOS Animation Library CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom Styles for Timeline and Specific Effects -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body { font-family: 'Poppins', sans-serif; }
+        
+        /* Efeito de Gradiente no Texto */
+        .text-gradient {
+            background: linear-gradient(to right, #10b981, #34d399, #059669);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientText 3s linear infinite;
+        }
+        @keyframes gradientText {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Linha do Tempo Vertical */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #e5e7eb;
+            transform: translateX(-50%);
+        }
+        
+        /* Ajuste para Mobile na Timeline */
+        @media (max-width: 768px) {
+            .timeline-line { left: 20px; }
+            .timeline-content { margin-left: 50px !important; width: auto !important; }
+            .timeline-dot { left: 20px !important; }
+        }
+
+        /* Efeito de Frutas Caindo */
+        .fruit {
+            position: fixed;
+            top: -10vh;
+            user-select: none;
+            pointer-events: none;
+            z-index: 9999;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Efeito 3D no Ebook */
+        .book-3d {
+            transition: transform 0.5s ease;
+            transform: perspective(1000px) rotateY(-25deg) rotateX(10deg);
+            box-shadow: 20px 20px 30px rgba(0,0,0,0.3);
+        }
+        .book-3d:hover {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.05);
+            box-shadow: 10px 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Chat IA */
+        .chat-scroll::-webkit-scrollbar { width: 6px; }
+        .chat-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+        .chat-scroll::-webkit-scrollbar-thumb { background: #888; border-radius: 3px; }
+        .message-bubble {
+            animation: popIn 0.3s ease-out;
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Animação de Flutuação Suave */
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 overflow-x-hidden">
+
+    <!-- HERO SECTION: Nutrição Sem Terrorismo -->
+    <header class="relative min-h-screen flex items-center justify-center bg-white overflow-hidden py-20">
+        <div class="absolute inset-0 z-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1490818387583-1baba5e638af?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center"></div>
+        
+        <div class="container mx-auto px-6 z-10 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-green-100 text-green-600 text-sm font-semibold mb-4" data-aos="fade-down">
+                Método Exclusivo
+            </span>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight" data-aos="zoom-in" data-aos-duration="1000">
+                Nutricionista <span class="text-gradient">Camila Rocha</span> <br>Sem Terrorismo
+            </h1>
+            <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                Redescubra o prazer de comer e conquiste seus objetivos sem dietas restritivas. Um acompanhamento humano, científico e eficaz.
+            </p>
+            <a href="#agendar" class="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-8 rounded-full shadow-lg transform transition hover:scale-105 hover:shadow-xl inline-flex items-center gap-2" data-aos="fade-up" data-aos-delay="400">
+                Quero Agendar Meu Diagnóstico Rápido <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <!-- Floating Elements Animation -->
+        <div class="absolute top-20 left-10 animate-bounce duration-3000 text-green-400 text-4xl opacity-50"><i class="fas fa-apple-alt"></i></div>
+        <div class="absolute bottom-20 right-10 animate-bounce duration-3000 delay-700 text-green-400 text-4xl opacity-50"><i class="fas fa-carrot"></i></div>
+    </header>
+
+    <!-- COMPARAÇÃO: Método Comum vs Método da Nutri -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16" data-aos="fade-up">Por que meu método é diferente?</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Método Comum -->
+                <div class="bg-red-50 p-8 rounded-2xl border border-red-100 shadow-sm" data-aos="fade-right">
+                    <h3 class="text-2xl font-bold text-red-600 mb-6 flex items-center gap-2">
+                        <i class="fas fa-times-circle"></i> Método Comum
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-gray-600"><i class="fas fa-times text-red-400 mt-1"></i> Dietas restritivas e fome constante.</li>
+                        <li class="flex items-start gap-3 text-gray-600"><i class="fas fa-times text-red-400 mt-1"></i> "Dia do lixo" e culpa ao comer.</li>
+                        <li class="flex items-start gap-3 text-gray-600"><i class="fas fa-times text-red-400 mt-1"></i> Foco apenas na balança, não na saúde.</li>
+                        <li class="flex items-start gap-3 text-gray-600"><i class="fas fa-times text-red-400 mt-1"></i> Cardápios impossíveis de seguir.</li>
+                    </ul>
+                </div>
+
+                <!-- Método da Nutri -->
+                <div class="bg-green-50 p-8 rounded-2xl border border-green-100 shadow-lg transform scale-105 relative animate-float" data-aos="fade-left">
+                    <div class="absolute -top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">RECOMENDADO</div>
+                    <h3 class="text-2xl font-bold text-green-600 mb-6 flex items-center gap-2">
+                        <i class="fas fa-check-circle"></i> Método da Nutri
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-gray-700"><i class="fas fa-check text-green-500 mt-1"></i> Autonomia alimentar e prazer.</li>
+                        <li class="flex items-start gap-3 text-gray-700"><i class="fas fa-check text-green-500 mt-1"></i> Estratégias que cabem na sua rotina.</li>
+                        <li class="flex items-start gap-3 text-gray-700"><i class="fas fa-check text-green-500 mt-1"></i> Foco em mudança de comportamento.</li>
+                        <li class="flex items-start gap-3 text-gray-700"><i class="fas fa-check text-green-500 mt-1"></i> Resultados sustentáveis a longo prazo.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EBOOK SECTION (NOVA) -->
+    <section class="py-20 bg-green-50 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/2 flex justify-center" data-aos="fade-right">
+                    <!-- Imagem com efeito 3D -->
+                    <div class="relative group cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" 
+                             alt="Capa Ebook Receitas" 
+                             class="book-3d rounded-lg w-64 md:w-80 object-cover border-4 border-white">
+                        <div class="absolute -bottom-6 -right-6 bg-yellow-400 text-yellow-900 font-bold py-2 px-4 rounded-full shadow-lg transform rotate-12 group-hover:rotate-0 transition">
+                            Oferta Especial!
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2" data-aos="fade-left">
+                    <h2 class="text-4xl font-bold mb-6 text-gray-800">E-book Exclusivo de Receitas</h2>
+                    <p class="text-lg text-gray-600 mb-8">
+                        Descubra 50 receitas deliciosas e práticas criadas pela <strong>Nutri Camila Rocha</strong> para emagrecer sem abrir mão do sabor. 
+                        Doces fit, jantares rápidos e lanches proteicos.
+                    </p>
+                    <a href="https://pay.sunize.com.br/UVuWwsgA" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-full shadow-lg transform transition hover:scale-105 inline-flex items-center gap-2">
+                        Comprar E-book Agora <i class="fas fa-shopping-cart"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LINHA DO TEMPO DE TRANSFORMAÇÃO -->
+    <section class="py-20 bg-gray-50 relative">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16" data-aos="fade-up">Sua Jornada de Transformação</h2>
+            
+            <div class="relative max-w-4xl mx-auto">
+                <div class="timeline-line"></div>
+
+                <!-- Passo 1 -->
+                <div class="relative mb-12 w-full md:w-1/2 md:pr-12 md:text-right timeline-content" data-aos="fade-right">
+                    <div class="absolute top-0 right-0 md:-right-3 w-6 h-6 bg-green-500 rounded-full border-4 border-white shadow timeline-dot transform -translate-x-1/2 md:translate-x-0"></div>
+                    <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow">
+                        <div class="text-green-500 font-bold text-lg mb-2">Passo 01</div>
+                        <h3 class="text-xl font-bold mb-2">Diagnóstico Rápido</h3>
+                        <p class="text-gray-600">Entendemos seu metabolismo, rotina e preferências através de uma análise detalhada.</p>
+                    </div>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="relative mb-12 w-full md:w-1/2 md:ml-auto md:pl-12 timeline-content" data-aos="fade-left">
+                    <div class="absolute top-0 left-0 md:-left-3 w-6 h-6 bg-green-500 rounded-full border-4 border-white shadow timeline-dot transform -translate-x-1/2 md:translate-x-0"></div>
+                    <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow">
+                        <div class="text-green-500 font-bold text-lg mb-2">Passo 02</div>
+                        <h3 class="text-xl font-bold mb-2">Plano Personalizado</h3>
+                        <p class="text-gray-600">Criação de um plano alimentar que você realmente consegue seguir, sem alimentos caros.</p>
+                    </div>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="relative mb-12 w-full md:w-1/2 md:pr-12 md:text-right timeline-content" data-aos="fade-right">
+                    <div class="absolute top-0 right-0 md:-right-3 w-6 h-6 bg-green-500 rounded-full border-4 border-white shadow timeline-dot transform -translate-x-1/2 md:translate-x-0"></div>
+                    <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow">
+                        <div class="text-green-500 font-bold text-lg mb-2">Passo 03</div>
+                        <h3 class="text-xl font-bold mb-2">Acompanhamento & Ajustes</h3>
+                        <p class="text-gray-600">Monitoramento constante. Se algo não funcionar, nós ajustamos imediatamente.</p>
+                    </div>
+                </div>
+
+                <!-- Passo 4 -->
+                <div class="relative w-full md:w-1/2 md:ml-auto md:pl-12 timeline-content" data-aos="fade-left">
+                    <div class="absolute top-0 left-0 md:-left-3 w-6 h-6 bg-green-500 rounded-full border-4 border-white shadow timeline-dot transform -translate-x-1/2 md:translate-x-0"></div>
+                    <div class="bg-green-500 p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow text-white">
+                        <div class="font-bold text-lg mb-2 text-green-100">Resultado Final</div>
+                        <h3 class="text-xl font-bold mb-2">Liberdade & Saúde</h3>
+                        <p class="text-green-50">Você atinge seu objetivo e aprende a mantê-lo sozinho para o resto da vida.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O QUE VOCÊ VAI APRENDER & BENEFÍCIOS -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Comida Saudável" class="rounded-3xl shadow-2xl">
+                </div>
+                <div data-aos="fade-left">
+                    <h2 class="text-3xl font-bold mb-6">O que você vai aprender e ganhar</h2>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="flex items-center p-4 bg-gray-50 rounded-lg hover:bg-green-50 transition-colors">
+                            <i class="fas fa-brain text-green-500 text-2xl mr-4"></i>
+                            <div>
+                                <h4 class="font-bold">Mentalidade Magra</h4>
+                                <p class="text-sm text-gray-600">Como controlar a ansiedade sem atacar a geladeira.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-gray-50 rounded-lg hover:bg-green-50 transition-colors">
+                            <i class="fas fa-shopping-cart text-green-500 text-2xl mr-4"></i>
+                            <div>
+                                <h4 class="font-bold">Compras Inteligentes</h4>
+                                <p class="text-sm text-gray-600">Aprenda a ler rótulos e escolher o melhor no mercado.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-gray-50 rounded-lg hover:bg-green-50 transition-colors">
+                            <i class="fas fa-glass-cheers text-green-500 text-2xl mr-4"></i>
+                            <div>
+                                <h4 class="font-bold">Vida Social Ativa</h4>
+                                <p class="text-sm text-gray-600">Como comer em festas e restaurantes sem sair do foco.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARA QUEM É O ACOMPANHAMENTO -->
+    <section class="py-20 bg-green-600 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-12" data-aos="fade-up">Para quem é este acompanhamento?</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/10 p-8 rounded-xl backdrop-blur-sm" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fas fa-weight text-4xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Quem quer emagrecer</h3>
+                    <p class="text-green-100">De forma definitiva, sem o efeito sanfona.</p>
+                </div>
+                <div class="bg-white/10 p-8 rounded-xl backdrop-blur-sm" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fas fa-running text-4xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Praticantes de Atividade</h3>
+                    <p class="text-green-100">Que desejam melhorar performance e ganho de massa.</p>
+                </div>
+                <div class="bg-white/10 p-8 rounded-xl backdrop-blur-sm" data-aos="zoom-in" data-aos-delay="300">
+                    <i class="fas fa-heartbeat text-4xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Saúde em Primeiro Lugar</h3>
+                    <p class="text-green-100">Controle de diabetes, colesterol e hipertensão.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROVAS SOCIAIS (Testemunhos) -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-16" data-aos="fade-up">Histórias Reais, Resultados Reais</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Prova 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg" data-aos="flip-left">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-4">"Eu achava que precisava passar fome para emagrecer. A Nutri me mostrou que eu podia comer chocolate e ainda perder peso. Foram 10kg em 3 meses!"</p>
+                    <div class="font-bold text-gray-800">- Ana Paula, 32 anos</div>
+                </div>
+                <!-- Prova 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg" data-aos="flip-left" data-aos-delay="100">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-4">"O método sem terrorismo mudou minha relação com a comida. Não tenho mais compulsão alimentar."</p>
+                    <div class="font-bold text-gray-800">- Carlos Eduardo, 40 anos</div>
+                </div>
+                <!-- Prova 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg" data-aos="flip-left" data-aos-delay="200">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-4">"O diagnóstico rápido foi essencial. Descobrimos uma intolerância que travava meu emagrecimento."</p>
+                    <div class="font-bold text-gray-800">- Mariana S., 28 anos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS E GARANTIA -->
+    <section class="py-20 bg-white" id="agendar">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+                <div id="consultationGrid" class="grid grid-cols-1 transition-all duration-500">
+                    <div class="p-10">
+                        <h3 class="text-2xl font-bold mb-6">Serviços Inclusos</h3>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Plano Alimentar via App</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Chat direto com a Nutri</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> E-book de Receitas Práticas</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Análise de Exames</li>
+                        </ul>
+                        
+                        <!-- GARANTIA -->
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 flex items-center gap-4 mb-6">
+                            <i class="fas fa-shield-alt text-3xl text-green-600"></i>
+                            <div>
+                                <h4 class="font-bold text-sm">Garantia de Satisfação</h4>
+                                <p class="text-xs text-gray-600">Se não gostar do método na primeira consulta, devolvo seu dinheiro.</p>
+                            </div>
+                        </div>
+
+                        <button onclick="startAiConsultation()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-xl transition-all transform hover:scale-105 shadow-lg animate-pulse">
+                            FAZER CONSULTA COM IA
+                        </button>
+                    </div>
+                    
+                    <!-- CHAT IA NUTRI -->
+                    <div id="aiChatSection" class="bg-gray-900 p-6 flex flex-col h-full hidden">
+                        <div class="flex items-center gap-3 mb-4 border-b border-gray-700 pb-4">
+                            <div class="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center text-white font-bold">IA</div>
+                            <div>
+                                <h3 class="text-white font-bold">Nutri IA Assistant</h3>
+                                <p class="text-green-400 text-xs">Online • Tire suas dúvidas</p>
+                            </div>
+                        </div>
+                        
+                        <div id="chatMessages" class="flex-1 bg-gray-800 rounded-lg p-4 mb-4 overflow-y-auto chat-scroll h-64 space-y-3">
+                            <div class="message-bubble bg-gray-700 text-white p-3 rounded-br-xl rounded-tl-xl rounded-tr-xl self-start max-w-[90%] text-sm">
+                                Olá! Sou a inteligência artificial da Nutri Camila Rocha. Pergunte-me sobre dicas para emagrecer, doces ou como funciona a consulta! 🍎
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <input type="text" id="chatInput" placeholder="Ex: Como emagrecer comendo doce?" class="flex-1 p-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:outline-none focus:border-green-500 text-sm" onkeypress="if(event.key === 'Enter') sendMessage()">
+                            <button onclick="sendMessage()" class="bg-green-500 hover:bg-green-600 text-white p-3 rounded-lg transition"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUEM É CAMILA ROCHA (TEASER) -->
+    <section class="py-20 bg-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-green-50 opacity-50 transform -skew-y-3 origin-top-left z-0"></div>
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <div class="w-32 h-32 mx-auto bg-gray-200 rounded-full mb-6 overflow-hidden border-4 border-green-500 shadow-xl animate-float" data-aos="zoom-in">
+                <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Frutas" class="w-full h-full object-cover">
+            </div>
+            <h2 class="text-3xl font-bold mb-4" data-aos="fade-up">Conheça a Nutri Camila Rocha</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto mb-8" data-aos="fade-up" data-aos-delay="100">
+                Com mais de 10 anos de experiência, Camila já transformou a vida de milhares de pacientes através da nutrição comportamental, sem dietas malucas.
+            </p>
+            <a href="sobre.html" class="inline-block bg-transparent text-green-600 font-bold py-3 px-8 rounded-full border-2 border-green-600 hover:bg-green-600 hover:text-white transition-all transform hover:scale-110 shadow-lg" data-aos="flip-up" data-aos-delay="200">
+                Saber Tudo Sobre a Camila <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-10 text-center">
+        <p>&copy; 2023 Nutrição Sem Terrorismo. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Script para inicializar animações -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true, // Animação acontece apenas uma vez ao rolar
+            offset: 100, // Começa a animar um pouco antes do elemento aparecer
+            duration: 800, // Duração da animação
+        });
+
+        // Lógica do Chat IA
+        const chatInput = document.getElementById('chatInput');
+        const chatMessages = document.getElementById('chatMessages');
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            // Mensagem do Usuário
+            addMessage(text, 'user');
+            chatInput.value = '';
+
+            // Resposta da IA (Simulada)
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'text-gray-400 text-xs italic ml-2';
+            loadingDiv.innerText = 'Digitando...';
+            loadingDiv.id = 'loadingMsg';
+            chatMessages.appendChild(loadingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            setTimeout(() => {
+                document.getElementById('loadingMsg').remove();
+                const response = getAIResponse(text);
+                addMessage(response, 'ai');
+            }, 1500);
+        }
+
+        function addMessage(text, sender) {
+            const div = document.createElement('div');
+            const isUser = sender === 'user';
+            div.className = `message-bubble p-3 rounded-xl text-sm max-w-[90%] ${isUser ? 'bg-green-600 text-white self-end ml-auto rounded-tr-none' : 'bg-gray-700 text-white self-start mr-auto rounded-tl-none'}`;
+            div.innerHTML = text;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getAIResponse(input) {
+            input = input.toLowerCase();
+            if (input.includes('doce') || input.includes('chocolate') || input.includes('açúcar')) return "A Nutri Camila diz: Você PODE comer doces! 🍫 O segredo é comer após uma refeição rica em fibras (almoço) para evitar picos de insulina. Não se proíba!";
+            if (input.includes('emagrecer') || input.includes('perder peso') || input.includes('gorda')) return "Para emagrecer sem sofrer: 1. Beba 35ml de água por kg de peso. 2. Coma proteína em todas as refeições. 3. Durma bem! Quer um plano só seu? Agende a consulta!";
+            if (input.includes('pão') || input.includes('carboidrato')) return "Pão não engorda se estiver no contexto certo! 🍞 Prefira comer com ovos ou queijo para dar saciedade. O terrorismo alimentar proíbe, a Nutri Camila ensina a comer.";
+            if (input.includes('jantar') || input.includes('noite')) return "Não pule o jantar! Ficar com fome à noite desacelera o metabolismo e gera compulsão no dia seguinte. Coma comida de verdade.";
+            if (input.includes('valor') || input.includes('preço') || input.includes('quanto custa')) return "O valor é um investimento na sua vida! Para saber os pacotes atuais, clique no botão 'Agendar Consulta Agora' ao lado.";
+            if (input.includes('ebook') || input.includes('livro') || input.includes('receita')) return "Nosso E-book tem 50 receitas incríveis! Você pode comprar clicando no botão lá em cima ou <a href='https://pay.sunize.com.br/UVuWwsgA' class='underline text-green-400'>clicando aqui</a>.";
+            return "Ótima pergunta! 🥗 A base do emagrecimento é a constância, não a perfeição. Que tal agendarmos uma consulta para eu entender melhor sua rotina?";
+        }
+
+        // Script Frutas Caindo
+        setInterval(() => {
+            const fruits = ['🍎', '🍐', '🍊', '🍋', '🍌', '🍉', '🍇', '🍓', '🫐', '🍒', '🍑', '🥭', '🍍', '🥝'];
+            const fruit = document.createElement('div');
+            fruit.className = 'fruit';
+            fruit.innerText = fruits[Math.floor(Math.random() * fruits.length)];
+            fruit.style.left = Math.random() * 95 + 'vw';
+            fruit.style.animationDuration = (Math.random() * 3 + 3) + 's'; // 3 a 6 segundos
+            fruit.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(fruit);
+            setTimeout(() => fruit.remove(), 6000);
+        }, 400); // Cria uma fruta a cada 400ms
+
+        // Função para abrir a consulta com IA
+        function startAiConsultation() {
+            const chatSection = document.getElementById('aiChatSection');
+            const gridContainer = document.getElementById('consultationGrid');
+            
+            chatSection.classList.remove('hidden');
+            gridContainer.classList.add('md:grid-cols-2');
+        }
+    </script>
+</body>
+</html>
